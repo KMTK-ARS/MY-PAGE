@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>圍籬最大面積計算器</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#e0f7ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:40px;
+    border-radius:20px;
+    width:420px;
+    text-align:center;
+    box-shadow:0 0 35px rgba(0,150,255,0.4);
+}
+
+h2{
+    font-weight:300;
+    letter-spacing:2px;
+}
+
+input{
+    width:250px;
+    padding:10px;
+    border-radius:12px;
+    border:none;
+    text-align:center;
+    font-size:16px;
+    margin-top:15px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    outline:none;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    box-shadow:0 0 20px #00c6ff;
+    transform:scale(1.05);
+}
+
+.result{
+    margin-top:25px;
+    font-size:18px;
+    min-height:50px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>圍籬最大面積計算器</h2>
+    <p>請輸入圍籬總長度 (公尺)</p>
+
+    <input type="number" id="lengthInput" placeholder="例如 100">
+
+    <br>
+    <button onclick="calculate()">執行計算</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate(){
+    let L = parseFloat(document.getElementById("lengthInput").value);
+
+    if(isNaN(L) || L <= 0){
+        alert("請輸入正確的正數");
+        return;
+    }
+
+    let maxArea = (L * L) / 16;
+    let side = L / 4;
+
+    document.getElementById("result").innerHTML =
+        `當長與寬皆為 ${side.toFixed(2)} 公尺時<br>
+         可圍出最大面積為<br>
+         ${maxArea.toFixed(2)} 平方公尺`;
+}
+</script>
+
+</body>
+</html>
